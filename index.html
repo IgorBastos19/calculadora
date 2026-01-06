@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador de Receita por Mix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div class="hero-badge">Simulador</div>
+        <h1>Receita por Mix de Meios de Pagamento</h1>
+        <p>
+          Informe o TPV mensal estimado, distribua o mix por meio e insira as
+          taxas de comissionamento para visualizar a receita em diferentes
+          horizontes.
+        </p>
+      </header>
+
+      <section class="card" style="--delay: 0s">
+        <div class="card-head">
+          <h2>TPV base e Média de comissão</h2>
+          <p>
+            Informe o TPV mensal estimado e a média de comissão aplicada ao TPV.
+            <br />
+            <a
+              href="https://app.fazpay.io/cliente/area-parceiro/meus-ganhos/Vendas"
+              target="_blank"
+              style="
+                color: #2a294b;
+                text-decoration: underline;
+                font-weight: 500;
+              "
+              >Clique aqui para saber sua % média de comissão</a
+            >
+          </p>
+        </div>
+        <div class="field">
+          <label for="tpv">TPV mensal estimado (R$)</label>
+          <div class="input-shell currency">
+            <span>R$</span>
+            <input
+              id="tpv"
+              type="text"
+              inputmode="decimal"
+              placeholder="300.000,00"
+              autocomplete="off"
+            />
+          </div>
+          <span class="field-error" id="tpv-error"></span>
+        </div>
+        <div class="field">
+          <label for="avg-rate">Média de comissão (%)</label>
+          <div class="input-shell">
+            <input
+              id="avg-rate"
+              type="text"
+              inputmode="decimal"
+              placeholder="0"
+              autocomplete="off"
+            />
+            <span>%</span>
+          </div>
+          <span class="field-error" id="avg-rate-error"></span>
+        </div>
+        <div class="actions">
+          <button id="calc-btn" type="button" disabled>Calcular</button>
+        </div>
+      </section>
+
+      <section
+        class="card results is-hidden"
+        id="results-card"
+        style="--delay: 0.1s"
+      >
+        <div class="card-head">
+          <h2>Resultados</h2>
+          <p>Receita estimada por meio e total nos horizontes desejados.</p>
+        </div>
+        <div class="results-grid">
+          <div class="result-block">
+            <h3>Receita por meio</h3>
+            <div class="result-list" id="result-list"></div>
+          </div>
+          <div class="result-block">
+            <h3>Total</h3>
+            <div class="result-total">
+              <div>
+                <span>1 mês</span>
+                <strong id="total-1m">R$ 0,00</strong>
+              </div>
+              <div>
+                <span>6 meses</span>
+                <strong id="total-6m">R$ 0,00</strong>
+              </div>
+              <div>
+                <span>12 meses</span>
+                <strong id="total-12m">R$ 0,00</strong>
+              </div>
+              <div class="blended">
+                <span>Taxa média</span>
+                <strong id="blended">0,00%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="--delay: 0.15s">
+        <div class="card-head">
+          <h2>Meta de renda</h2>
+          <p>
+            Com base no mix e taxas, calcule o TPV necessário para atingir a
+            meta.
+          </p>
+        </div>
+        <div class="field">
+          <label for="target">Meta de renda mensal (R$)</label>
+          <div class="input-shell currency">
+            <span>R$</span>
+            <input
+              id="target"
+              type="text"
+              inputmode="decimal"
+              placeholder="15.000,00"
+              autocomplete="off"
+            />
+          </div>
+          <span class="field-error" id="target-error"></span>
+        </div>
+        <div class="field">
+          <label for="target-avg-rate">Média de comissão (%)</label>
+          <div class="input-shell">
+            <input
+              id="target-avg-rate"
+              type="text"
+              inputmode="decimal"
+              placeholder="0"
+              autocomplete="off"
+            />
+            <span>%</span>
+          </div>
+          <span class="field-error" id="target-avg-rate-error"></span>
+        </div>
+        <div class="actions">
+          <button id="target-btn" type="button" disabled>
+            Calcular TPV necessário
+          </button>
+        </div>
+        <div class="target-result" id="target-result" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
